@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Litros de Pintura</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @import "tailwindcss"; 
+  
+    @layer base {
+      p, h1 {
+        @apply mb-3 text-slate-700;
+      }
+
+      h1 {
+        @apply text-2xl font-bold text-pink-600;
+      }
+
+      label {
+        @apply block text-sm font-medium text-slate-700 mb-1;
+      }
+
+      input {
+        @apply w-full rounded-md border border-slate-300 px-3 py-2 text-slate-700
+               outline-none focus:ring-2 focus:ring-pink-400;
+      }
+
+      button {
+        @apply mt-2 rounded-md bg-pink-500 text-white px-4 py-2 
+               font-semibold transition hover:bg-pink-600;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-cover bg-center"
+  style="background-image: url('img/fondo.png');">
+
+  <div class="w-[90%] max-w-md bg-white/90 p-6 rounded-xl shadow-lg">
+
+    <h1>Calcular litros de pintura</h1>
+
+    <p>
+      <label for="alto">Alto de la pared</label>
+      <input type="number" id="alto" placeholder="Ej: 2.5">
+    </p>
+
+    <p>
+      <label for="ancho">Ancho de la pared</label>
+      <input type="number" id="ancho" placeholder="Ej: 4">
+    </p>
+
+    <p>
+      <label for="manos">Número de manos</label>
+      <input type="number" id="manos" placeholder="Ej: 2">
+    </p>
+
+    <p>
+      <button type="button" onclick="totalLitros()">Calcular</button>
+    </p>
+
+    <p id="calcularLitros" class="font-bold text-slate-800 mt-2"></p>
+
+  </div>
+
+  <script>
+    const ALTO = document.getElementById("alto");
+    const ANCHO = document.getElementById("ancho");
+    const MANOS = document.getElementById("manos");
+    const RESULTADO = document.getElementById("calcularLitros");
+
+    function totalLitros() {
+
+      if (!ALTO.value || !ANCHO.value || !MANOS.value) {
+        RESULTADO.textContent = "Por favor rellena todos los campos";
+        console.warn("Campos vacíos");
+        return;
+      }
+
+      const altura = Number(ALTO.value);
+      const ancho = Number(ANCHO.value);
+      const manos = Number(MANOS.value);
+      const COBERTURA = 12;
+
+      const total = (altura * ancho * manos) / COBERTURA;
+
+      console.log("=== DATOS ===");
+      console.log("Alto:", altura);
+      console.log("Ancho:", ancho);
+      console.log("Manos:", manos);
+      console.log("Litros necesarios:", total);
+
+      RESULTADO.textContent = 
+        "Necesitas comprar " + total.toFixed(2) + " litros de pintura";
+    }
+  </script>
+
+</body>
+
+</html>
